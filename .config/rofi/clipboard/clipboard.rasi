@@ -1,0 +1,100 @@
+* {
+    bg:       #151515ff;
+    input-bg: #1f1f1fff;
+    selected: #262626ff;
+    outline:  #3a3a3aff;
+    fg:       #e6e6e6ff;
+    fg-muted: #8a8a8aff;
+    hint:     #555555ff;
+
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    location:      south;
+    anchor:        south;
+    width:         400px;
+    y-offset:      -26px;   /* sits just above the grey handle */
+
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 22px;
+
+    background-color: @bg;
+    padding: 16px;
+
+    children: [ "mainbox" ];
+}
+
+mainbox {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+    spacing: 10px;
+    children: [ "inputbar", "listview", "message" ];
+}
+
+inputbar {
+    background-color: @input-bg;
+    border-radius: 999px;
+    padding: 8px 14px;
+    spacing: 8px;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    enabled: false;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "search clipboard";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    background-color: transparent;
+    columns: 1;
+    lines:   6;
+    spacing: 2px;
+    scrollbar: false;
+    fixed-height: false;
+    cycle: true;
+}
+
+element {
+    background-color: transparent;
+    padding: 8px 10px;
+    border-radius: 10px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color:       @fg;
+}
+
+element-text {
+    background-color: transparent;
+    color: @fg;
+    vertical-align: 0.5;
+}
+
+/* footer hint — shows the keyboard shortcuts, since there are no icons
+   to imply them */
+message {
+    background-color: transparent;
+    border:  0px;
+    padding: 4px 0px 0px;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @hint;
+    horizontal-align: 0.5;
+}

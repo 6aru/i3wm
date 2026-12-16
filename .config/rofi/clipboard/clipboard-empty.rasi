@@ -1,0 +1,54 @@
+/**
+ * clipboard-empty.rasi — shown when there's no clipboard history yet
+ */
+
+* {
+    bg: #151515ff;
+    fg: #8a8a8aff;
+    outline: #3a3a3aff;
+
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+window {
+    location:      south;
+    anchor:        south;
+    y-offset:      -26px;
+
+    width:         370px;
+    height:        38px;
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 19px;
+
+    background-color: @bg;
+    padding: 0px 24px;
+
+    children: [ "mainbox" ];
+}
+
+mainbox {
+    background-color: @bg;
+    border:  0px;
+    padding: 0px;
+    spacing: 0px;
+    children: [ "message" ];
+}
+
+message {
+    background-color: @bg;
+    border:  0px;
+    padding: 0px;
+    margin:  0px;
+}
+
+textbox {
+    background-color: @bg;
+    text-color:        @fg;
+    vertical-align:     0.5;
+    horizontal-align:   0.5;
+}
+
+inputbar { enabled: false; }
+entry    { enabled: false; }
+listview { enabled: false; }

@@ -1,0 +1,96 @@
+* {
+    bg:       #000000ff;
+    selected: #ffffff17;
+    fg:       #ffffffff;
+    fg-muted: #ffffff8a;
+    fg-active: #ffffffff;
+    outline: #3a3a3aff;
+
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    location:      center;
+    anchor:        center;
+    width:         380px;
+
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 22px;
+
+    background-color: @bg;
+    padding: 14px;
+
+    children: [ "mainbox" ];
+}
+
+mainbox {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+    spacing: 8px;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    background-color: transparent;
+    text-color: @fg-muted;
+    padding: 0px 4px;
+    spacing: 6px;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @fg-muted;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "";
+}
+
+listview {
+    background-color: transparent;
+    columns: 1;
+    lines:   10;
+    spacing: 2px;
+    scrollbar: false;
+    fixed-height: false;
+    cycle: true;
+}
+
+element {
+    background-color: transparent;
+    text-color: @fg-muted;
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+element-text {
+    background-color: transparent;
+    color: inherit;
+    vertical-align: 0.5;
+    markup: true;
+}
+
+element normal.normal {
+    text-color: @fg-muted;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color:       @fg;
+}
+
+element active.normal {
+    background-color: transparent;
+    text-color:       @fg-active;
+}
+
+/* connected AND currently keyboard-highlighted at the same time */
+element selected.active {
+    background-color: @selected;
+    text-color:       @fg-active;
+}

@@ -1,0 +1,102 @@
+/**
+ * bluetooth.rasi — theme for the rofi-bluetooth script
+ * Black pill, bluetooth icon on device rows, dimmed divider line,
+ * selected row gets a subtle highlight background.
+ */
+
+* {
+    bg:       #000000ff;
+    row-bg:   #1c1c1eff;
+    selected: #ffffff17;
+    fg:       #ffffffff;
+    fg-muted: #ffffff8a;
+    outline: #3a3a3aff;
+
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+configuration {
+    show-icons: true;
+    icon-theme: "Papirus";
+}
+
+window {
+    location:      center;
+    anchor:        center;
+    width:         380px;
+    
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 22px;
+
+    background-color: @bg;
+    padding: 14px;
+
+    children: [ "mainbox" ];
+}
+
+mainbox {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+    spacing: 8px;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    background-color: transparent;
+    text-color: @fg-muted;
+    padding: 0px 4px;
+    spacing: 6px;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @fg-muted;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "";
+}
+
+listview {
+    background-color: transparent;
+    columns: 1;
+    lines:   8;
+    spacing: 2px;
+    scrollbar: false;
+    fixed-height: false;
+    cycle: true;
+}
+
+element {
+    background-color: transparent;
+    padding: 7px 10px;
+    border-radius: 10px;
+    orientation: horizontal;
+    spacing: 8px;
+}
+
+element-icon {
+    size: 13px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    vertical-align: 0.5;
+    color: @fg;
+    markup: true;
+}
+
+element normal.normal {
+    text-color: @fg-muted;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color:       @fg;
+}

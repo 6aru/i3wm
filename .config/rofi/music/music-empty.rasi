@@ -1,0 +1,54 @@
+/**
+ * music-empty.rasi — shown when no active players are found
+ * Same pill look as the stats popup, just a single centered line.
+ */
+
+* {
+    bg: #000000ff;
+    fg: #ffffff8a;
+    outline: #3a3a3aff;
+
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+window {
+    location:      south;
+    anchor:        south;
+    width:         360px;
+    y-offset:      -26px;   /* sits just above the grey handle */
+
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 22px;
+
+    background-color: @bg;
+    padding: 18px;
+
+    children: [ "mainbox" ];
+}
+
+mainbox {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+    spacing: 0px;
+    children: [ "message" ];
+}
+
+message {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+    margin:  0px;
+}
+
+textbox {
+    background-color: transparent;
+    text-color:        @fg;
+    vertical-align:     0.5;
+    horizontal-align:   0.5;
+}
+
+inputbar { enabled: false; }
+entry    { enabled: false; }
+listview { enabled: false; }

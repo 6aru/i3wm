@@ -1,0 +1,65 @@
+* {
+    bg:       #000000ff;
+    selected: #ffffff17;
+    fg:       #ffffffff;
+    fg-muted: #ffffff8a;
+    outline: #3a3a3aff;
+
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    location:      south;
+    anchor:        south;
+    width:         370px;
+    y-offset:      -26px;   /* sits just above the grey handle */
+
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 22px;
+
+    background-color: @bg;
+    padding: 14px;
+
+    children: [ "mainbox" ];
+}
+
+mainbox {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+    spacing: 0px;
+    children: [ "listview" ];
+}
+
+listview {
+    background-color: transparent;
+    columns: 1;
+    lines:   6;
+    spacing: 2px;
+    scrollbar: false;
+    cycle: true;
+}
+
+element {
+    background-color: transparent;
+    text-color: @fg-muted;
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+    markup: true;
+}
+
+element normal.normal {
+    text-color: @fg-muted;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color:       @fg;
+}

@@ -1,0 +1,99 @@
+/**
+ * notifications.rasi -- clipboard-style list: no search bar, scrolling
+ * rows, key hints in the footer. Same dock colours + handle-grey outline.
+ */
+
+* {
+    bg:       #000000ff;
+    selected: #ffffff17;
+    outline:  #3a3a3aff;
+    fg:       #ffffff8a;
+    fg-muted: #ffffff8a;
+    hint:     #555555ff;
+    track:    #1f1f1fff;
+    thumb:    #3a3a3aff;
+
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    location:      south;
+    anchor:        south;
+    width:         400px;
+    y-offset:      -26px;   /* sits just above the grey handle */
+
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 22px;
+
+    background-color: @bg;
+    padding: 14px 14px 12px;
+
+    children: [ "mainbox" ];
+}
+
+mainbox {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+    spacing: 10px;
+    /* no inputbar on purpose: nothing to type, keys are shortcuts */
+    children: [ "listview", "message" ];
+}
+
+listview {
+    background-color: transparent;
+    columns: 1;
+    lines:   5;
+    spacing: 2px;
+    scrollbar: true;
+    fixed-height: false;
+    cycle: true;
+}
+
+scrollbar {
+    width:        3px;
+    handle-width: 3px;
+    handle-color: @thumb;
+    background-color: @track;
+    border-radius: 2px;
+    margin: 4px 0px 4px 8px;
+}
+
+element {
+    background-color: transparent;
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+element-text {
+    background-color: transparent;
+    color: inherit;
+    vertical-align: 0.5;
+    markup: true;
+}
+
+element normal.normal,
+element alternate.normal {
+    text-color:       @fg-muted;
+    background-color: transparent;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color:       @fg;
+}
+
+/* footer key hints */
+message {
+    background-color: transparent;
+    border:  0px;
+    padding: 2px 0px 0px;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @hint;
+    horizontal-align: 0.5;
+    markup: true;
+}

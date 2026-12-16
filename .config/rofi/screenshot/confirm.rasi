@@ -1,0 +1,23 @@
+
+
+* {
+    background-color:       #000000ff;
+    text-color:             #ffffffff;
+    outline: #3a3a3aff;
+	font:				 	"JetBrains Mono Medium 10";
+}
+
+window {
+    location:      south;
+    anchor:        south;
+    width:         370px;
+    y-offset:      -26px;   /* sits just above the grey handle */
+
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 22px;
+
+    background-color: @background-color;
+    padding: 14px;
+    
+}

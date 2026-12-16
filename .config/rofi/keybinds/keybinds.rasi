@@ -1,0 +1,97 @@
+* {
+    bg:          #000000ff;
+    input-bg:    #1c1c1eff;
+    fg:          #ffffffff;
+    fg-muted:    #ffffff8a;
+    fg-selected: #ffffffff;
+    outline:     #3a3a3aff;
+
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+configuration {
+    show-icons: true;
+    icon-theme: "Papirus";
+}
+
+window {
+    location:      south;
+    anchor:        south;
+    width:         440px;
+    y-offset:      -26px;   /* sits just above the grey handle */
+
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 22px;
+
+    background-color: @bg;
+    padding: 18px;
+
+    children: [ "mainbox" ];
+}
+
+mainbox {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+    spacing: 10px;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    background-color: @input-bg;
+    border-radius: 999px;
+    padding: 8px 14px;
+    spacing: 8px;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @fg-muted;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "search keybinds";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    background-color: transparent;
+    columns: 1;
+    lines:   8;
+    spacing: 2px;
+    scrollbar: false;
+    fixed-height: false;
+    cycle: true;
+}
+
+element {
+    background-color: transparent;
+    orientation: horizontal;
+    spacing: 10px;
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+element-icon {
+    size: 15px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    vertical-align: 0.5;
+    markup: true;
+}
+
+element normal.normal {
+    text-color: @fg-muted;
+}
+
+element selected.normal {
+    background-color: transparent;
+    text-color:       @fg-selected;
+}

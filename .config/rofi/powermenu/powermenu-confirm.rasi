@@ -1,0 +1,84 @@
+/**
+ * powermenu-confirm.rasi — Yes/No confirmation for powermenu.sh
+ * Question shown via rofi's -mesg, Yes/No as two side-by-side pills.
+ */
+
+* {
+    bg:       #000000ff;
+    fg:       #ffffffff;
+    fg-muted: #ffffff8a;
+    yes-bg:   #ffffff1f;
+    no-bg:    #ffffff0d;
+    outline:  #3a3a3aff;
+
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    location:      south;
+    anchor:        south;
+    width:         380px;
+    y-offset:      -26px;
+
+
+    border:        1px;
+    border-color:  @outline;
+    border-radius: 22px;
+
+    background-color: @bg;
+    padding: 18px;
+
+    children: [ "mainbox" ];
+}
+
+mainbox {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+    spacing: 12px;
+    children: [ "message", "listview" ];
+}
+
+message {
+    background-color: transparent;
+    border:  0px;
+    padding: 0px;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @fg;
+    horizontal-align: 0.5;
+}
+
+listview {
+    background-color: transparent;
+    columns: 2;
+    lines:   1;
+    spacing: 8px;
+    scrollbar: false;
+    cycle: true;
+}
+
+element {
+    background-color: @no-bg;
+    text-color:       @fg-muted;
+    border-radius:    999px;
+    padding: 8px 0px;
+    horizontal-align: 0.5;
+}
+
+element selected.normal {
+    background-color: @yes-bg;
+    text-color:       @fg;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    horizontal-align: 0.5;
+    markup: true;
+}
+
+inputbar { enabled: false; }
+entry    { enabled: false; }
